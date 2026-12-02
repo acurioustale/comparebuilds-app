@@ -203,6 +203,80 @@ export function renderSpellDescription({
 }
 
 // ---------------------------------------------------------------------------
+// Build resolution
+// ---------------------------------------------------------------------------
+
+const WAGO_BUILDS_URL = "https://wago.tools/api/builds";
+
+/**
+ * Choose the wago.tools build to read DB2 from, given the build the Game Data
+ * API reports. Pure.
+ *
+ * The two normally match and the exact build is used. They stop matching when
+ * the API exports from a build that never reached the download servers: wago
+ * only carries builds that did, so the exact pull would 400. Then the nearest
+ * build of the SAME patch version stands in — talent trees change with a
+ * patch, not with a hotfix build, and the nearest one is the likeliest to
+ * agree with the tree the API describes. Never a build of another patch: the
+ * API lags the download servers, so "the newest build" would join this
+ * patch's tree to the next patch's tables. A tie goes to the newer build.
+ *
+ * @param {string} wanted       API build, e.g. "12.1.7.71067"
+ * @param {string[]} available  wago versions for the product
+ * @returns {string}
+ */
+export function pickDb2Build(wanted, available) {
+  if (available.includes(wanted)) return wanted;
+  const split = (v) => {
+    const i = v.lastIndexOf(".");
+    return { patch: v.slice(0, i), counter: Number(v.slice(i + 1)) };
+  };
+  const want = split(wanted);
+  let best = null;
+  for (const version of available) {
+    const { patch, counter } = split(version);
+    if (patch !== want.patch || !Number.isInteger(counter)) continue;
+    const distance = Math.abs(counter - want.counter);
+    if (
+      !best ||
+      distance < best.distance ||
+      (distance === best.distance && counter > best.counter)
+    ) {
+      best = { version, counter, distance };
+    }
+  }
+  if (!best) {
+    throw new Error(
+      `wago.tools has no ${want.patch} build to read DB2 from (wanted ${wanted})`,
+    );
+  }
+  return best.version;
+}
+
+/**
+ * Resolve the API's build to one wago.tools can serve (see pickDb2Build).
+ * One uncached request: the list changes with every build Blizzard pushes.
+ *
+ * @param {string} wanted
+ * @param {string} [product="wow"]  wago product; "wow" is retail
+ */
+export async function resolveDb2Build(wanted, product = "wow") {
+  const res = await fetch(WAGO_BUILDS_URL, {
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!res.ok)
+    throw new Error(`HTTP ${res.status} fetching ${WAGO_BUILDS_URL}`);
+  const builds = (await res.json())?.[product];
+  if (!Array.isArray(builds)) {
+    throw new Error(`${WAGO_BUILDS_URL} lists no builds for "${product}"`);
+  }
+  return pickDb2Build(
+    wanted,
+    builds.map((b) => b.version),
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Client
 // ---------------------------------------------------------------------------
 
