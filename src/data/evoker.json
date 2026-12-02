@@ -634,7 +634,7 @@
           "maxRanks": 1,
           "name": "Unravel",
           "icon": "4630499",
-          "description": "Direct damage from Fire Breath consumes absorb shields from enemies, dealing 4,556 additional Spellfrost damage to them.",
+          "description": "Direct damage from Fire Breath consumes absorb shields from enemies, dealing 4,613 additional Spellfrost damage to them.",
           "choices": null
         },
         {
@@ -867,17 +867,17 @@
           "description": null,
           "choices": [
             {
-              "spellId": 406732,
-              "name": "Spatial Paradox",
-              "icon": "5199645",
-              "description": "Evoke a paradox for you and a friendly healer, allowing casting while moving and increasing the range of most spells by 100% for 10 sec.\r\n\r\nAffects the nearest healer within 60 yds, if you do not have a healer targeted.",
-              "maxRanks": 1
-            },
-            {
               "spellId": 374968,
               "name": "Time Spiral",
               "icon": "4622479",
               "description": "Bend time, allowing you and your allies within 40 yds to cast their major movement ability once in the next 10 sec, even if it is on cooldown.",
+              "maxRanks": 1
+            },
+            {
+              "spellId": 406732,
+              "name": "Spatial Paradox",
+              "icon": "5199645",
+              "description": "Evoke a paradox for you and a friendly healer, allowing casting while moving and increasing the range of most spells by 100% for 10 sec.\r\n\r\nAffects the nearest healer within 60 yds, if you do not have a healer targeted.",
               "maxRanks": 1
             }
           ]
@@ -1048,7 +1048,7 @@
           "maxRanks": 1,
           "name": "Upheaval",
           "icon": "5199647",
-          "description": "Gather earthen power beneath your enemy's feet and send them hurtling upwards, dealing 2,327 Volcanic damage to the target and nearby enemies.\r\n\r\nEmpowering expands the area of effect.\r\n\r\nI:   3 yd radius.\r\n\r\nII:  6 yd radius.\r\n\r\nIII: 9 yd radius.",
+          "description": "Gather earthen power beneath your enemy's feet and send them hurtling upwards, dealing 2,331 Volcanic damage to the target and nearby enemies.\r\n\r\nEmpowering expands the area of effect.\r\n\r\nI:   3 yd radius.\r\n\r\nII:  6 yd radius.\r\n\r\nIII: 9 yd radius.",
           "choices": null
         },
         {
@@ -1084,7 +1084,7 @@
           "maxRanks": 1,
           "name": "Defy Fate",
           "icon": "5199625",
-          "description": "Fatal attacks are diverted into a nearby timeline, preventing the damage, and your death, in this one.\r\n\r\nThe release of temporal energy restores 12,533 health to you, and 4,171 to 4 nearby allies, over 9 sec. Healing starts high and declines over the duration.\r\n\r\nMay only occur once every 6 min.",
+          "description": "Fatal attacks are diverted into a nearby timeline, preventing the damage, and your death, in this one.\r\n\r\nThe release of temporal energy restores 12,303 health to you, and 4,053 to 4 nearby allies, over 9 sec. Healing starts high and declines over the duration.\r\n\r\nMay only occur once every 6 min.",
           "choices": null
         },
         {
@@ -2072,7 +2072,7 @@
           "maxRanks": 1,
           "name": "Command Squadron",
           "icon": "5142725",
-          "description": "While flying during Deep Breath you are assisted by a squadron of Dracthyr who assault enemies with Pyre, dealing 943 Fire damage to nearby enemies up to 8 times.",
+          "description": "While flying during Deep Breath you are assisted by a squadron of Dracthyr who assault enemies with Pyre, dealing 963 Fire damage to nearby enemies up to 8 times.",
           "choices": null
         },
         {
@@ -2986,7 +2986,7 @@
           "maxRanks": 1,
           "name": "Unravel",
           "icon": "4630499",
-          "description": "Direct damage from Fire Breath consumes absorb shields from enemies, dealing 4,619 additional Spellfrost damage to them.",
+          "description": "Direct damage from Fire Breath consumes absorb shields from enemies, dealing 4,606 additional Spellfrost damage to them.",
           "choices": null
         },
         {
@@ -3219,17 +3219,17 @@
           "description": null,
           "choices": [
             {
-              "spellId": 406732,
-              "name": "Spatial Paradox",
-              "icon": "5199645",
-              "description": "Evoke a paradox for you and a friendly healer, allowing casting while moving and increasing the range of most spells by 100% for 10 sec.\r\n\r\nAffects the nearest healer within 60 yds, if you do not have a healer targeted.",
-              "maxRanks": 1
-            },
-            {
               "spellId": 374968,
               "name": "Time Spiral",
               "icon": "4622479",
               "description": "Bend time, allowing you and your allies within 40 yds to cast their major movement ability once in the next 10 sec, even if it is on cooldown.",
+              "maxRanks": 1
+            },
+            {
+              "spellId": 406732,
+              "name": "Spatial Paradox",
+              "icon": "5199645",
+              "description": "Evoke a paradox for you and a friendly healer, allowing casting while moving and increasing the range of most spells by 100% for 10 sec.\r\n\r\nAffects the nearest healer within 60 yds, if you do not have a healer targeted.",
               "maxRanks": 1
             }
           ]
@@ -3265,7 +3265,7 @@
           "maxRanks": 1,
           "name": "Pyre",
           "icon": "4622468",
-          "description": "Lob a ball of flame, dealing 1,867 Fire damage to your target and all enemies within 8 yds.",
+          "description": "Lob a ball of flame, dealing 1,856 Fire damage to your target and all enemies within 8 yds.",
           "choices": null
         },
         {
@@ -3351,7 +3351,7 @@
           "maxRanks": 1,
           "name": "Eternity Surge",
           "icon": "4630444",
-          "description": "Focus your energies to release a salvo of pure magic, dealing 4,194 Spellfrost damage to an enemy. Damages additional enemies within 25 yds when empowered.\r\n\r\nI:   Damages 1 enemy.\r\n\r\nII:  Damages 2 enemies.\r\n\r\nIII: Damages 3 enemies.",
+          "description": "Focus your energies to release a salvo of pure magic, dealing 4,215 Spellfrost damage to an enemy. Damages additional enemies within 25 yds when empowered.\r\n\r\nI:   Damages 1 enemy.\r\n\r\nII:  Damages 2 enemies.\r\n\r\nIII: Damages 3 enemies.",
           "choices": null
         },
         {
@@ -3419,7 +3419,7 @@
           "maxRanks": 1,
           "name": "Azure Sweep",
           "icon": "4559237",
-          "description": "Eternity Surge upgrades your next Azure Strike to Azure Sweep, damaging all nearby enemies and dealing 75% additional damage.\r\n\r\n Azure Sweep\r\nConcentrate azure energy into your tail and sweep to release pure magic upon an enemy and nearby targets for 614 Spellfrost damage. Damage reduced beyond 8 targets.",
+          "description": "Eternity Surge upgrades your next Azure Strike to Azure Sweep, damaging all nearby enemies and dealing 75% additional damage.\r\n\r\n Azure Sweep\r\nConcentrate azure energy into your tail and sweep to release pure magic upon an enemy and nearby targets for 623 Spellfrost damage. Damage reduced beyond 8 targets.",
           "choices": null
         },
         {
@@ -3454,7 +3454,7 @@
           "maxRanks": 1,
           "name": "Ruby Embers",
           "icon": "1020348",
-          "description": "Living Flame deals 113 damage over 12 sec to enemies, or restores 218 health to allies over 12 sec. Stacks 3 times.",
+          "description": "Living Flame deals 113 damage over 12 sec to enemies, or restores 216 health to allies over 12 sec. Stacks 3 times.",
           "choices": null
         },
         {
@@ -3662,7 +3662,7 @@
           "maxRanks": 1,
           "name": "Shattering Stars",
           "icon": "4622449",
-          "description": "Eternity Surge additionally releases a Shattering Star at your target that deals 50% more damage per empower level reached.\r\n\r\n Shattering Star\r\nExhale a bolt of concentrated power from your mouth at the target for 740 Spellfrost damage.",
+          "description": "Eternity Surge additionally releases a Shattering Star at your target that deals 50% more damage per empower level reached.\r\n\r\n Shattering Star\r\nExhale a bolt of concentrated power from your mouth at the target for 723 Spellfrost damage.",
           "choices": null
         },
         {
@@ -3679,7 +3679,7 @@
           "maxRanks": 1,
           "name": "Feed the Flames",
           "icon": "519892",
-          "description": "After casting 6 Pyres, your next Pyre will explode into a Firestorm.\r\n\r\n Firestorm\r\nAn explosion bombards the target area with white-hot embers, dealing 5,395 Fire damage to enemies over 10 sec.",
+          "description": "After casting 6 Pyres, your next Pyre will explode into a Firestorm.\r\n\r\n Firestorm\r\nAn explosion bombards the target area with white-hot embers, dealing 5,506 Fire damage to enemies over 10 sec.",
           "choices": null
         },
         {
@@ -3956,7 +3956,7 @@
             },
             {
               "spellId": 1271788,
-              "description": "When Dragonrage ends, Rising Fury persists for 4 sec per stack, and Dragonrage becomes Unbound Flame. Unbound Flame may be cast 4 times before Dragonrage finishes its cooldown.\r\n\r\n Unbound Flame\r\nExhale destructive flame, critically striking for 7,667 Fire damage to your target and nearby enemies, reduced beyond 5 targets.\r\n\r\nCauses 1 Essence Burst.",
+              "description": "When Dragonrage ends, Rising Fury persists for 4 sec per stack, and Dragonrage becomes Unbound Flame. Unbound Flame may be cast 4 times before Dragonrage finishes its cooldown.\r\n\r\n Unbound Flame\r\nExhale destructive flame, critically striking for 7,658 Fire damage to your target and nearby enemies, reduced beyond 5 targets.\r\n\r\nCauses 1 Essence Burst.",
               "maxRanks": 1
             }
           ]
@@ -4256,7 +4256,7 @@
           "maxRanks": 1,
           "name": "Command Squadron",
           "icon": "5142725",
-          "description": "While flying during Deep Breath you are assisted by a squadron of Dracthyr who assault enemies with Pyre, dealing 951 Fire damage to nearby enemies up to 8 times.",
+          "description": "While flying during Deep Breath you are assisted by a squadron of Dracthyr who assault enemies with Pyre, dealing 953 Fire damage to nearby enemies up to 8 times.",
           "choices": null
         },
         {
@@ -5185,7 +5185,7 @@
           "maxRanks": 1,
           "name": "Unravel",
           "icon": "4630499",
-          "description": "Direct damage from Fire Breath consumes absorb shields from enemies, dealing 4,598 additional Spellfrost damage to them.",
+          "description": "Direct damage from Fire Breath consumes absorb shields from enemies, dealing 4,630 additional Spellfrost damage to them.",
           "choices": null
         },
         {
@@ -5418,17 +5418,17 @@
           "description": null,
           "choices": [
             {
-              "spellId": 406732,
-              "name": "Spatial Paradox",
-              "icon": "5199645",
-              "description": "Evoke a paradox for you and a friendly healer, allowing casting while moving and increasing the range of most spells by 100% for 10 sec.\r\n\r\nAffects the nearest healer within 60 yds, if you do not have a healer targeted.",
-              "maxRanks": 1
-            },
-            {
               "spellId": 374968,
               "name": "Time Spiral",
               "icon": "4622479",
               "description": "Bend time, allowing you and your allies within 40 yds to cast their major movement ability once in the next 10 sec, even if it is on cooldown.",
+              "maxRanks": 1
+            },
+            {
+              "spellId": 406732,
+              "name": "Spatial Paradox",
+              "icon": "5199645",
+              "description": "Evoke a paradox for you and a friendly healer, allowing casting while moving and increasing the range of most spells by 100% for 10 sec.\r\n\r\nAffects the nearest healer within 60 yds, if you do not have a healer targeted.",
               "maxRanks": 1
             }
           ]
@@ -5914,7 +5914,7 @@
               "spellId": 359816,
               "name": "Dream Flight",
               "icon": "4622455",
-              "description": "Take in a deep breath and fly to the targeted location, healing all allies in your path for 1,900 immediately, and 4,237 over 15 sec, reduced beyond 5 targets.\r\n\r\nRemoves all root effects. You are immune to movement impairing and loss of control effects.\r\n\r\nDamage taken while you are flying is absorbed, up to 100% of your maximum health.",
+              "description": "Take in a deep breath and fly to the targeted location, healing all allies in your path for 1,900 immediately, and 4,180 over 15 sec, reduced beyond 5 targets.\r\n\r\nRemoves all root effects. You are immune to movement impairing and loss of control effects.\r\n\r\nDamage taken while you are flying is absorbed, up to 100% of your maximum health.",
               "maxRanks": 1
             },
             {
