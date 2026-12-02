@@ -59,7 +59,7 @@ import {
   fetchIconName,
   fetchSpellDescription,
 } from "./lib/blizzardApi.js";
-import { BlizzardDb2 } from "./lib/blizzardDb2.js";
+import { BlizzardDb2, resolveDb2Build } from "./lib/blizzardDb2.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data");
@@ -771,12 +771,21 @@ export async function buildBlizzardClasses({
   const api = new BlizzardApi({ cache });
 
   // Resolve the build FIRST: it pins the API cache dir (so a patch doesn't serve
-  // stale responses) and the DB2 pull to the same build.
+  // stale responses) and the DB2 pull to the same build — or, when wago.tools
+  // does not carry that build, to the nearest one of the same patch.
   const build = await api.resolvedBuild();
-  log(`Loading client DB2 trait tables (build ${build})…`);
+  const db2Build = await resolveDb2Build(build);
+  if (db2Build !== build) {
+    // Not gated on `quiet`: the two halves of the data now come from
+    // different builds, which a reader of any divergence below must know.
+    console.warn(
+      `⚠ wago.tools has no build ${build}; reading DB2 from ${db2Build}, the nearest build of the same patch.`,
+    );
+  }
+  log(`Loading client DB2 trait tables (build ${db2Build})…`);
   // DB2 supplies the apex rank chains the web API flattens (a HARD,
   // snapshot-relevant field), so it loads on every run — unlike icons/descriptions.
-  const db2 = await new BlizzardDb2({ build, cache }).load();
+  const db2 = await new BlizzardDb2({ build: db2Build, cache }).load();
 
   log("Resolving talent-tree index…");
   const treeMap = await fetchSpecTreeMap(api);

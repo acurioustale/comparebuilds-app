@@ -2,8 +2,41 @@ import { describe, it, expect } from "vitest";
 import {
   parseCsv,
   BlizzardDb2,
+  pickDb2Build,
   renderSpellDescription,
 } from "./blizzardDb2.js";
+
+describe("pickDb2Build", () => {
+  const retail = [
+    "12.1.7.71240",
+    "12.1.7.71238",
+    "12.1.7.71138",
+    "12.1.5.70961",
+  ];
+
+  it("keeps the exact build when wago carries it", () => {
+    expect(pickDb2Build("12.1.7.71238", retail)).toBe("12.1.7.71238");
+  });
+
+  it("falls back to the nearest build of the same patch, not the newest", () => {
+    expect(pickDb2Build("12.1.7.71067", retail)).toBe("12.1.7.71138");
+  });
+
+  it("never crosses a patch, even when another patch's build is nearer", () => {
+    // 12.1.5.70961 is 9 builds away, 12.1.7.71138 is 168.
+    expect(pickDb2Build("12.1.7.70970", retail)).toBe("12.1.7.71138");
+  });
+
+  it("prefers the newer build on a tie", () => {
+    expect(pickDb2Build("12.1.7.71239", retail)).toBe("12.1.7.71240");
+  });
+
+  it("throws when wago has no build of that patch at all", () => {
+    expect(() => pickDb2Build("12.2.0.72000", retail)).toThrow(
+      /no 12\.2\.0 build/,
+    );
+  });
+});
 
 describe("parseCsv", () => {
   it("parses simple rows into objects keyed by header", () => {
