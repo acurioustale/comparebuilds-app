@@ -141,8 +141,11 @@ jobs:
   # trade a stale file for a stream of near-identical pull requests.
   #
   # Opens a PR rather than pushing to main. The file is app data — a bad refresh
-  # ships broken build strings to every user — so a human confirms it, and the
-  # diff itself is the most readable summary of what moved upstream.
+  # ships broken build strings to every user — so it lands only through the
+  # `validate` gate, and the diff stays the most readable summary of what moved
+  # upstream. The PR is set to auto-merge: nothing but that gate stood between
+  # it and main, and a refresh left waiting for a click is the stale table this
+  # job exists to prevent.
   top-builds:
     runs-on: ubuntu-latest
     # No GITHUB_TOKEN write scope at all: every write this job makes (the branch
@@ -250,11 +253,26 @@ jobs:
           class data before this PR was opened, and the `validate` gate runs on
           this PR as it would on any other.
 
-          Reviewing: skim the diff for plausibility. A whole spec emptying out,
-          or every entry changing at once, points at something moving upstream
-          rather than at the sims themselves.
+          Auto-merge is enabled, so this lands by itself once `validate` is
+          green. To hold it back, disable auto-merge or close the PR. A whole
+          spec emptying out, or every entry changing at once, points at
+          something moving upstream rather than at the sims themselves.
           MARKDOWN
 
           gh pr create --head "$branch" --base main \
             --title "chore(data): refresh the top-sims reference builds" \
             --body-file /tmp/pr-body.md
+
+      # A step of its own rather than the tail of the one above, so it also
+      # covers the path where an open PR was only force-pushed: auto-merge that
+      # a person switched off, or that GitHub dropped, is switched back on by
+      # the next refresh. Squash, like every other merge here. The PAT enables
+      # it, so the merge is the PAT's too and the push to main deploys — a
+      # GITHUB_TOKEN merge would raise no workflow run. Branch protection
+      # requires an up-to-date branch, so a PR that falls behind main waits for
+      # the next weekly force-push instead of merging untested.
+      - name: Let the refresh merge once the gate is green
+        if: steps.changed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.TOP_BUILDS_PAT }}
+        run: gh pr merge chore/top-builds-refresh --auto --squash
