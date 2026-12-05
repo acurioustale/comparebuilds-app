@@ -481,7 +481,8 @@ and needs no translation layer. Every shipped string is decoded against the
 committed class data before it is written, and a high drop rate fails the run —
 the app loads these strings directly, so one that no longer parses is a broken
 slot. A weekly job in `sources.yml` re-runs it and opens a pull request when the
-table actually moves, so the snapshot cannot quietly rot; the script leaves the
+table actually moves, set to merge by itself once `validate` passes, so the
+snapshot cannot quietly rot; the script leaves the
 file alone when only its date would change, so a no-op refresh never opens a PR.
 Note that `validate` does not run on a PR opened by `GITHUB_TOKEN`, so that job
 runs the decode test itself before proposing the change. Be careful with the
