@@ -29,10 +29,13 @@ if (typeof window !== "undefined") {
   configure({ asyncUtilTimeout: 10_000 });
 }
 
-// jsdom has no matchMedia. The theme hook queries prefers-color-scheme, so stub
-// a minimal (non-matching → OS-dark) implementation for the component suites.
-// Guarded so the Node-environment suites, which have no window, are untouched.
-if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
+// Pin matchMedia to a minimal non-matching stub (→ OS-dark) for the component
+// suites, which assume that preference. Installed unconditionally: jsdom
+// 31.2 ships its own matchMedia that reports prefers-color-scheme: light, so
+// a presence check would leave the theme tests at the mercy of jsdom's
+// default. Guarded so the Node-environment suites, which have no window, are
+// untouched.
+if (typeof window !== "undefined") {
   window.matchMedia = (query) => ({
     matches: false,
     media: query,
