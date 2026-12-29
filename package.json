@@ -61,7 +61,7 @@
     "tailwindcss": "^4.3.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2",
-    "vnu-jar": "^26.12.17"
+    "vnu-jar": "^26.12.22"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
