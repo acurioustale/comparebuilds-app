@@ -67,7 +67,7 @@
     "@floating-ui/react": "^0.27.19",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.1"
   },
   "overrides": {
     "css-what": "^8.1.0",
