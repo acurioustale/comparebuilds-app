@@ -79,6 +79,7 @@ export const DEV_ONLY_FILES = new Set([
   // and their output is committed into src/data/, which is itself
   // deploy-affecting. So editing one of these changes nothing until the data it
   // writes is committed, and that commit redeploys.
+  "scripts/check", // runs validate.sh, strictly; publishes nothing
   "scripts/checkGameBuild.js",
   "scripts/checkWireLayout.js",
   "scripts/compareSources.js",
@@ -119,6 +120,8 @@ export const DEPLOY_AFFECTING_FILES = new Set([
   // because deploy.yml only orchestrates, carrying no content to the host, and
   // a change to it governs the NEXT run regardless of whether this one deploys.)
   "deploy.sh",
+  // deploy.sh stages api/ with `git archive`, which applies these attributes.
+  ".gitattributes",
 ]);
 
 const underAny = (path, dirs) => dirs.some((dir) => path.startsWith(dir));

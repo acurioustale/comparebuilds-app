@@ -317,9 +317,6 @@ for f in "${svg_files[@]}"; do
 	fi
 done
 
-step "Tests + coverage thresholds"
-npm run coverage
-
 # The mirrored tools/shared/ bundle is stdlib-only (node:test + node:assert), so
 # vitest cannot collect it — it reports "No test suite found" and fails the file
 # while Node's runner executes the assertions unseen. vite.config.js excludes it
@@ -396,5 +393,9 @@ elif [[ ! -f "$VNU_JAR" ]]; then
 else
 	skip "a Java runtime (brew install openjdk, or set JAVA_HOME)" "built HTML/SVG validation"
 fi
+
+# Last because it is by far the slowest step: a cheaper failure shows first.
+step "Tests + coverage thresholds"
+npm run coverage
 
 step "All CI checks passed."

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# The one command to run before any review or commit. It runs the existing gate
+# (validate.sh, which mirrors CI) and is stricter in one way: validate.sh skips
+# a check whose tool is missing, while this fails, so a pass means all ran.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+
+missing() {
+	echo "scripts/check: $1 is missing. Install it with: $2" >&2
+	exit 1
+}
+runs() { "$@" >/dev/null 2>&1; }
+
+runs node -v || missing "Node" "mise install node (version in .tool-versions)"
+[[ -d node_modules ]] || missing "node_modules" "npm ci"
+runs php -v || missing "PHP 8.4" "brew install php@8.4 (macOS) or apt-get install php8.4-cli (Linux)"
+runs xmllint --version || missing "xmllint" "brew install libxml2 (macOS) or apt-get install libxml2-utils (Linux)"
+runs java -version || runs "${JAVA_HOME:-}/bin/java" -version ||
+	missing "Java" "brew install openjdk (macOS) or apt-get install default-jre-headless (Linux)"
+
+log="$(mktemp)" || exit 1
+trap 'rm -f "$log"' EXIT
+./validate.sh </dev/null 2>&1 | tee "$log"
+status=${PIPESTATUS[0]}
+if [[ "$status" -ne 0 ]]; then
+	echo "scripts/check: FAILED (exit $status), see the last check above" >&2
+	exit "$status"
+fi
+if grep -E '^note: .* - skipping ' "$log" >&2; then
+	echo "scripts/check: FAILED, the checks above were skipped" >&2
+	exit 1
+fi
+echo "scripts/check: all checks passed"
