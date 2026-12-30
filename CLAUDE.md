@@ -143,6 +143,14 @@ Commits follow Conventional Commits (`type(scope): imperative`, lowercase, ≤72
 
 Formatting and linting are tool-enforced (Prettier, shellcheck, shfmt, php-cs-fixer, stylelint, markdownlint, svgo, actionlint) — run `./validate.sh` before pushing to catch exactly what CI gates. Keep a large mechanical reformat in its own commit and list it in `.git-blame-ignore-revs` so `git blame` skips it.
 
+## Review by risk
+
+- **High (the owner reads every line):** sign-in (none today), user data, secrets, migrations, CSP, workflows, deploys, and anything else that can break or expose production. Here: `api/**` (including `config.php.example`), `public/.htaccess`, `.github/workflows/**`, `deploy.sh`, `ops/rsync-jail-comparebuilds.sh`, `vite.config.js` and the inline script in `index.html` (CSP), `tools/check-csp.mjs`, `tools/check-deploy-assets.mjs`, `tools/deploy-classification.mjs`, `src/lib/sanitizeDescription.js` (XSS), and `src/lib/buildString.js`, `src/lib/wireLayout.snapshot.json` and `src/data/` (existing share links).
+- **Medium (the owner reads the interface or screenshots):** public APIs, new dependencies, UI.
+- **Low (checks plus AI review):** renames, formatting, comments, internal clean-up.
+- If a change spans levels, use the higher one.
+- End every change with: risk level and why, what changed, what was proved, what couldn't be checked, and the lines the owner must read.
+
 ## Memory
 
 Facts not cheaply greppable and not covered above. (`GEMINI.md` and `AGENTS.md` symlink to this file — one memory serves Claude Code, Gemini CLI, and AGENTS.md-standard tools like opencode.)
