@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Run the full CI gate locally, in the same order as .github/workflows/ci.yml:
-# lint -> coverage (enforces the thresholds in vite.config.js) -> build. A green
-# run here is exactly what CI checks on push/PR, so use it as the pre-push gate.
+# Run the full CI gate locally: the same checks as the validate job in
+# .github/workflows/deploy.yml, except that coverage (which enforces the
+# thresholds in vite.config.js) runs last because it is by far the slowest. A
+# green run here is exactly what CI checks on push/PR, so use it as the pre-push
+# gate.
 #
 # Usage: ./validate.sh [--clean]
 #   --clean   reinstall dependencies with `npm ci` first, matching CI's clean
@@ -317,9 +319,6 @@ for f in "${svg_files[@]}"; do
 	fi
 done
 
-step "Tests + coverage thresholds"
-npm run coverage
-
 # The mirrored tools/shared/ bundle is stdlib-only (node:test + node:assert), so
 # vitest cannot collect it — it reports "No test suite found" and fails the file
 # while Node's runner executes the assertions unseen. vite.config.js excludes it
@@ -396,5 +395,9 @@ elif [[ ! -f "$VNU_JAR" ]]; then
 else
 	skip "a Java runtime (brew install openjdk, or set JAVA_HOME)" "built HTML/SVG validation"
 fi
+
+# Last because it is by far the slowest step: a cheaper failure shows first.
+step "Tests + coverage thresholds"
+npm run coverage
 
 step "All CI checks passed."

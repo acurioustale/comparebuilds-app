@@ -59,6 +59,7 @@ on:
       - "lychee.toml"
       - "phpunit.xml"
       - "playwright.config.js"
+      - "scripts/check"
       - "scripts/checkGameBuild.js"
       - "scripts/checkWireLayout.js"
       - "scripts/compareSources.js"

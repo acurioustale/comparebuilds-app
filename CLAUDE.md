@@ -8,6 +8,8 @@ Guidance for Claude Code (claude.ai/code) in this repo.
 
 ## Commands
 
+Run scripts/check before any review or commit.
+
 ```bash
 npm run dev          # Vite dev server (PHP API is NOT available locally — share links 404 locally)
 npm run build        # produce static site in dist/ (also prerenders spec landing pages, sitemap, robots.txt, and api/current_layouts.json)
