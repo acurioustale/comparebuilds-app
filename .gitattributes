@@ -1,0 +1,2 @@
+# LF everywhere, so shell scripts and format checks work on Windows checkouts.
+* text=auto eol=lf
