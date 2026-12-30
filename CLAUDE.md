@@ -145,6 +145,14 @@ Commits follow Conventional Commits (`type(scope): imperative`, lowercase, ≤72
 
 Formatting and linting are tool-enforced (Prettier, shellcheck, shfmt, php-cs-fixer, stylelint, markdownlint, svgo, actionlint) — run `./validate.sh` before pushing to catch exactly what CI gates. Keep a large mechanical reformat in its own commit and list it in `.git-blame-ignore-revs` so `git blame` skips it.
 
+## Review by risk
+
+- **High (the owner reads every line):** sign-in (none today), user data, secrets, migrations, CSP, workflows, deploys, and anything else that can break or expose production. Here: `api/**` (including `config.php.example`), `public/.htaccess`, `.github/workflows/**`, `deploy.sh`, `ops/rsync-jail-comparebuilds.sh`, `vite.config.js` and the inline script in `index.html` (CSP), `.gitattributes` (arrives with #580; `deploy.sh` uses `git archive`, which applies it), `.tool-versions`, `tools/{check-csp,check-deploy-assets,deploy-classification,php-requires,shell-arrays}.mjs`, `tools/shared/{csp-directives,htaccess-csp,inline-scripts,html-tags,html-comments}.mjs`, `src/lib/sanitizeDescription.js` (XSS), and `src/lib/buildString.js` and `src/lib/wireLayout.snapshot.json` (existing share links). Also talent data re-ingests (`src/data/<class>.json`, `src/data/classes.json`), but the owner doesn't read the JSON: report which classes changed, whether the wire-layout snapshot changed, and proof that existing share links still decode, or say you can't prove it.
+- **Medium (the owner reads the interface or screenshots):** public APIs, new dependencies, UI. Also routine refreshes that change only `src/data/topBuilds.json`: checks must pass, and the owner spot-checks one build in the app.
+- **Low (checks plus AI review):** renames, formatting, comments, internal clean-up.
+- If a change spans levels, use the higher one.
+- End every change with: risk level and why, what changed, what was proved, what couldn't be checked, and the lines the owner must read.
+
 ## Memory
 
 Facts not cheaply greppable and not covered above. (`GEMINI.md` and `AGENTS.md` symlink to this file — one memory serves Claude Code, Gemini CLI, and AGENTS.md-standard tools like opencode.)
