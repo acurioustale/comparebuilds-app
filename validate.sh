@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Run the full CI gate locally, in the same order as .github/workflows/ci.yml:
-# lint -> coverage (enforces the thresholds in vite.config.js) -> build. A green
-# run here is exactly what CI checks on push/PR, so use it as the pre-push gate.
+# Run the full CI gate locally: the same checks as the validate job in
+# .github/workflows/deploy.yml, except that coverage (which enforces the
+# thresholds in vite.config.js) runs last because it is by far the slowest. A
+# green run here is exactly what CI checks on push/PR, so use it as the pre-push
+# gate.
 #
 # Usage: ./validate.sh [--clean]
 #   --clean   reinstall dependencies with `npm ci` first, matching CI's clean
